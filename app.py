@@ -25,6 +25,11 @@ page = st.navigation(
             title="Recommandations",
             icon=":material/auto_awesome:",
         ),
+        st.Page(
+            "pages/graph_explorer.py",
+            title="Explorateur de graphe",
+            icon=":material/hub:",
+        ),
     ],
     position="top",
 )

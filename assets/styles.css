@@ -193,3 +193,14 @@ h3 {
         padding-left: 2rem;
     }
 }
+
+.mg-graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space);
+    font-size: .85rem;
+}
+
+.mg-graph-movie { color: var(--accent); }
+.mg-graph-user { color: #6478B4; }
+.mg-graph-genre { color: #C99535; }
