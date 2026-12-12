@@ -24,6 +24,8 @@ Python, Neo4j and the Neo4j Python driver, Streamlit, Plotly, Pyvis and python-d
 
 The project uses [MovieLens Latest Small](https://grouplens.org/datasets/movielens/latest/), provided by GroupLens Research at the University of Minnesota. The included release describes 100,836 ratings from 610 users across 9,742 movies. The application imports `movies.csv` and `ratings.csv`; tags and links are not imported. The latest dataset may change over time. Review the [dataset README and usage terms](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html) before use or redistribution.
 
+The [official MovieLens Small usage license](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html#usage-license) permits research use and redistribution, including transformed data, under the same license conditions. Publications using the dataset must acknowledge it, users must not imply endorsement by GroupLens or the University of Minnesota, and commercial or revenue-bearing use requires prior permission from GroupLens. The data and scripts are provided without warranty; consult the official terms for the full conditions.
+
 Attribution: F. Maxwell Harper and Joseph A. Konstan, *The MovieLens Datasets: History and Context*, ACM Transactions on Interactive Intelligent Systems, 5(4), 2015. [DOI: 10.1145/2827872](https://doi.org/10.1145/2827872).
 
 ## Graph model
