@@ -20,6 +20,11 @@ page = st.navigation(
             title="Explorateur de films",
             icon=":material/movie:",
         ),
+        st.Page(
+            "pages/recommendations.py",
+            title="Recommandations",
+            icon=":material/auto_awesome:",
+        ),
     ],
     position="top",
 )

@@ -132,3 +132,64 @@ h3 {
   color: var(--muted);
   font-size: 0.8rem;
 }
+
+.mg-recommendation {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space);
+    border-top: 1px solid var(--border);
+    padding: 1.1rem 0;
+}
+
+.mg-recommendation-rank {
+    color: var(--muted);
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.mg-recommendation-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.mg-recommendation-body h3 {
+    margin: 0 0 .3rem;
+}
+
+.mg-recommendation-body p {
+    font-size: .85rem;
+    margin: .3rem 0;
+}
+
+.mg-recommendation-evidence {
+    color: var(--accent);
+}
+
+.mg-recommendation-community {
+    min-width: 160px;
+    text-align: right;
+}
+
+.mg-recommendation-community span {
+    display: block;
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+.mg-recommendation-community strong {
+    color: var(--ink);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .mg-recommendation {
+        flex-wrap: wrap;
+    }
+
+    .mg-recommendation-community {
+        width: 100%;
+        text-align: left;
+        padding-left: 2rem;
+    }
+}
