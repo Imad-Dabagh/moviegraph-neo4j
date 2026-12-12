@@ -4,23 +4,43 @@ Système de recommandation de films et d'analyse de données avec Neo4j.
 
 ## Setup
 
-The project uses Python, Neo4j, Streamlit, Pandas, Plotly, Pyvis and python-dotenv.
-Download the [MovieLens Small dataset](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip)
-and extract it into `data/` so its files are in `data/ml-latest-small/`.
-
-1. Open `.env` and replace `your_password_here` with your Neo4j password. Keep this file private.
-2. Ensure the existing Neo4j instance and `moviegraph` database are running.
-3. In PowerShell, from this directory, run:
-
-   ```powershell
-   .\.venv\Scripts\python.exe database.py
-   ```
-
-The test verifies server connectivity and runs a read-only query against the configured database.
-To reinstall the dependencies in the virtual environment, run:
+Create a Python virtual environment and install the dependencies:
 
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-The dataset has not been imported. The import, queries and dashboard files are placeholders for future work.
+Copy `.env.example` to `.env` and set your Neo4j password in `.env`. Keep it private. Start the Neo4j instance and the `moviegraph` database, then verify the connection:
+
+```powershell
+.\.venv\Scripts\python.exe -m database.connection
+```
+
+Place `movies.csv` and `ratings.csv` from [MovieLens Small](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip) directly in `data/`. When an import is needed, run from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m database.import_data
+```
+
+The importer uses batches and `MERGE`, so it can be run again without duplicating imported records. It creates uniqueness constraints and does not delete existing data.
+
+## Project structure
+
+- `database/connection.py`: connection and read-only query helper.
+- `database/schema.py`: uniqueness constraints for the importer.
+- `database/import_data.py`: MovieLens import.
+- `queries/analytics.py`: global statistics and aggregations.
+- `queries/movies.py`: movie searches and details.
+- `queries/users.py`: user history and preferences.
+- `app.py`: reserved for the future Streamlit dashboard.
+
+Query functions return dictionaries or lists of dictionaries. For example:
+
+```python
+from queries.analytics import global_totals
+from queries.movies import movie_details
+
+print(global_totals())
+print(movie_details(1))
+```
