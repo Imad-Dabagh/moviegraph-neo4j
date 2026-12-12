@@ -50,8 +50,12 @@ def similar_movies_by_genre(movie_id: int, limit: int = 10) -> list[dict]:
     )
 
 
-def discover_movies(title: str = "", genre: str | None = None,
-                    sort_by: str = "popularity", limit: int = 30) -> list[dict]:
+def discover_movies(
+    title: str = "",
+    genre: str | None = None,
+    sort_by: str = "popularity",
+    limit: int = 30,
+) -> list[dict]:
     if sort_by not in {"popularity", "rating", "title"}:
         raise ValueError("Unknown movie sort order")
     if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 100:
@@ -78,5 +82,8 @@ def discover_movies(title: str = "", genre: str | None = None,
                  CASE WHEN $sort_by = 'rating' THEN coalesce(average_rating, -1) ELSE 0 END DESC,
                  title, movie_id
         """,
-        title=title, genre=genre, sort_by=sort_by, limit=limit,
+        title=title,
+        genre=genre,
+        sort_by=sort_by,
+        limit=limit,
     )

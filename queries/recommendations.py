@@ -1,7 +1,9 @@
 from database.connection import read_query
 
 
-def popularity_candidates(min_rating_count: int, limit: int, user_id: int | None) -> list[dict]:
+def popularity_candidates(
+    min_rating_count: int, limit: int, user_id: int | None
+) -> list[dict]:
     return read_query(
         """
         MATCH (movie:Movie)<-[rating:RATED]-(:User)
@@ -14,7 +16,9 @@ def popularity_candidates(min_rating_count: int, limit: int, user_id: int | None
         ORDER BY average_rating DESC, rating_count DESC, title, movie_id
         LIMIT $limit
         """,
-        min_rating_count=min_rating_count, limit=limit, user_id=user_id,
+        min_rating_count=min_rating_count,
+        limit=limit,
+        user_id=user_id,
     )
 
 
@@ -34,12 +38,15 @@ def content_candidates(user_id: int, preferences: list[dict], limit: int) -> lis
         ORDER BY genre_relevance DESC, coalesce(average_rating, 0) DESC, rating_count DESC, title, movie_id
         LIMIT $limit
         """,
-        user_id=user_id, preferences=preferences, limit=limit,
+        user_id=user_id,
+        preferences=preferences,
+        limit=limit,
     )
 
 
-def collaborative_candidates(user_id: int, min_rating: float, min_shared: int,
-                             max_similar_users: int, limit: int) -> list[dict]:
+def collaborative_candidates(
+    user_id: int, min_rating: float, min_shared: int, max_similar_users: int, limit: int
+) -> list[dict]:
     return read_query(
         """
         MATCH (user:User {userId: $user_id})-[own:RATED]->(liked:Movie)<-[peer_rating:RATED]-(peer:User)
@@ -71,8 +78,9 @@ def collaborative_candidates(user_id: int, min_rating: float, min_shared: int,
         ORDER BY score DESC, supporting_users DESC, title, movie_id
         LIMIT $limit
         """,
-        user_id=user_id, min_rating=min_rating, min_shared=min_shared,
-        max_similar_users=max_similar_users, limit=limit,
+        user_id=user_id,
+        min_rating=min_rating,
+        min_shared=min_shared,
+        max_similar_users=max_similar_users,
+        limit=limit,
     )
-
-
