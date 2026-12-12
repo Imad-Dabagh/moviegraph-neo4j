@@ -1,8 +1,8 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-PURPLE = "#23786B"
-GREEN = "#719A8B"
+ACCENT = "#D53023"
+SECONDARY_ACCENT = "#B76B63"
 
 
 def render_chart(figure: go.Figure, key: str, height: int = 380) -> None:
@@ -28,7 +28,7 @@ def bar_chart(
     labels: dict,
     key: str,
     horizontal: bool = False,
-    color: str = PURPLE,
+    color: str = ACCENT,
 ) -> None:
     if not rows:
         st.info("Aucune donnée disponible.")
@@ -58,7 +58,7 @@ def bar_chart(
 
 
 def line_chart(
-    rows: list[dict], key: str, value_label: str, color: str = PURPLE
+    rows: list[dict], key: str, value_label: str, color: str = ACCENT
 ) -> None:
     if not rows:
         st.info("Aucune donnée disponible.")

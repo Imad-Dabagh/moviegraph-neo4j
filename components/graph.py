@@ -3,7 +3,9 @@ from html import escape
 import streamlit as st
 from pyvis.network import Network
 
-MOVIE_COLOR = "#23786B"
+from components.charts import ACCENT
+
+MOVIE_COLOR = ACCENT
 USER_COLOR = "#6478B4"
 GENRE_COLOR = "#C99535"
 

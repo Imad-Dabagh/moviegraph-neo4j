@@ -2,7 +2,7 @@ import logging
 
 import streamlit as st
 
-from components.charts import GREEN, bar_chart, line_chart
+from components.charts import SECONDARY_ACCENT, bar_chart, line_chart
 from components.metrics import render_metrics
 from queries import analytics
 
@@ -91,6 +91,7 @@ with right:
         {"genre": "Genre", "average_rating": "Note moyenne / 5"},
         "genre_averages",
         horizontal=True,
+        color=SECONDARY_ACCENT,
     )
 
 catalogue, notes, activity = st.columns(3, gap="medium")
@@ -106,10 +107,11 @@ with notes:
         "count",
         {"rating": "Note / 5", "count": "Évaluations"},
         "rating_distribution",
+        color=SECONDARY_ACCENT,
     )
 with activity:
     st.subheader("Activité de la communauté")
-    line_chart(data["activity"], "rating_activity", "Évaluations")
+    line_chart(data["activity"], "rating_activity", "Évaluations", color=SECONDARY_ACCENT)
 
 st.divider()
 left, right = st.columns(2, gap="large")
