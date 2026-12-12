@@ -33,7 +33,10 @@ The importer uses batches and `MERGE`, so it can be run again without duplicatin
 - `queries/analytics.py`: global statistics and aggregations.
 - `queries/movies.py`: movie searches and details.
 - `queries/users.py`: user history and preferences.
-- `app.py`: reserved for the future Streamlit dashboard.
+- `app.py`: application configuration and navigation.
+- `pages/overview.py`: French analytics overview.
+- `components/`: reusable metrics and Plotly charts.
+- `.streamlit/config.toml`: dark application theme.
 
 Query functions return dictionaries or lists of dictionaries. For example:
 
@@ -44,3 +47,11 @@ from queries.movies import movie_details
 print(global_totals())
 print(movie_details(1))
 ```
+
+## Run the application
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+The overview reads analytics from Neo4j and caches results for five minutes. Keep the instance and database running while using the application.
