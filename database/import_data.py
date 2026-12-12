@@ -1,15 +1,14 @@
-"""Import MovieLens movies and ratings into the configured Neo4j database."""
-
 import csv
 import os
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-from database import get_driver
+from database.connection import get_driver
+from database.schema import create_constraints
 
 BATCH_SIZE = 1000
-DATA = Path(__file__).resolve().parent / "data"
+DATA = Path(__file__).resolve().parent.parent / "data"
 
 MOVIES_QUERY = """
 UNWIND $rows AS row
@@ -44,15 +43,27 @@ def batches(rows):
 def movie_rows():
     with (DATA / "movies.csv").open(encoding="utf-8-sig", newline="") as file:
         for row in csv.DictReader(file):
-            genres = [] if row["genres"] == "(no genres listed)" else row["genres"].split("|")
-            yield {"movieId": int(row["movieId"]), "title": row["title"], "genres": genres}
+            genres = (
+                []
+                if row["genres"] == "(no genres listed)"
+                else row["genres"].split("|")
+            )
+            yield {
+                "movieId": int(row["movieId"]),
+                "title": row["title"],
+                "genres": genres,
+            }
 
 
 def rating_rows():
     with (DATA / "ratings.csv").open(encoding="utf-8-sig", newline="") as file:
         for row in csv.DictReader(file):
-            yield {"userId": int(row["userId"]), "movieId": int(row["movieId"]),
-                   "rating": float(row["rating"]), "timestamp": int(row["timestamp"])}
+            yield {
+                "userId": int(row["userId"]),
+                "movieId": int(row["movieId"]),
+                "rating": float(row["rating"]),
+                "timestamp": int(row["timestamp"]),
+            }
 
 
 def import_batches(session, rows, query, label):
@@ -69,10 +80,7 @@ def main():
     if not database:
         raise ValueError("Set NEO4J_DATABASE in .env.")
     with get_driver() as driver, driver.session(database=database) as session:
-        # Uniqueness constraints prevent duplicate nodes and speed up MERGE.
-        for label, prop in (("User", "userId"), ("Movie", "movieId"), ("Genre", "name")):
-            session.run(f"CREATE CONSTRAINT IF NOT EXISTS FOR (n:{label}) REQUIRE n.{prop} IS UNIQUE").consume()
-        # MERGE keeps nodes and relationships unique when the import is repeated.
+        create_constraints(session)
         import_batches(session, movie_rows(), MOVIES_QUERY, "Movies")
         import_batches(session, rating_rows(), RATINGS_QUERY, "Ratings")
 
