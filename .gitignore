@@ -1,0 +1,6 @@
+.venv/
+.env
+data/ml-latest-small/
+data/ml-latest-small.zip
+__pycache__/
+*.py[cod]
