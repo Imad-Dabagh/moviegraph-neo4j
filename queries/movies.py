@@ -48,3 +48,35 @@ def similar_movies_by_genre(movie_id: int, limit: int = 10) -> list[dict]:
         movie_id=movie_id,
         limit=limit,
     )
+
+
+def discover_movies(title: str = "", genre: str | None = None,
+                    sort_by: str = "popularity", limit: int = 30) -> list[dict]:
+    if sort_by not in {"popularity", "rating", "title"}:
+        raise ValueError("Unknown movie sort order")
+    if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 100:
+        raise ValueError("limit must be between 1 and 100")
+    return read_query(
+        """
+        MATCH (movie:Movie)
+        WHERE toLower(movie.title) CONTAINS toLower($title)
+          AND ($genre IS NULL OR EXISTS {
+              MATCH (movie)-[:HAS_GENRE]->(:Genre {name: $genre})
+          })
+        OPTIONAL MATCH (movie)<-[rating:RATED]-(:User)
+        WITH movie, count(rating) AS rating_count, avg(rating.rating) AS average_rating
+        ORDER BY CASE WHEN $sort_by = 'popularity' THEN rating_count ELSE 0 END DESC,
+                 CASE WHEN $sort_by = 'rating' THEN coalesce(average_rating, -1) ELSE 0 END DESC,
+                 movie.title, movie.movieId
+        LIMIT $limit
+        OPTIONAL MATCH (movie)-[:HAS_GENRE]->(genre:Genre)
+        WITH movie, rating_count, average_rating, genre ORDER BY genre.name
+        WITH movie, rating_count, average_rating, collect(genre.name) AS genres
+        RETURN movie.movieId AS movie_id, movie.title AS title, genres,
+               rating_count, average_rating
+        ORDER BY CASE WHEN $sort_by = 'popularity' THEN rating_count ELSE 0 END DESC,
+                 CASE WHEN $sort_by = 'rating' THEN coalesce(average_rating, -1) ELSE 0 END DESC,
+                 title, movie_id
+        """,
+        title=title, genre=genre, sort_by=sort_by, limit=limit,
+    )
