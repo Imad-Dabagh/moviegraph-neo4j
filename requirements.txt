@@ -1,6 +1,5 @@
 neo4j
 streamlit
-pandas
 plotly
 pyvis
 python-dotenv
